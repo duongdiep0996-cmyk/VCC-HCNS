@@ -1,0 +1,3 @@
+# Script shell (git hook) luôn giữ xuống dòng LF – Windows (core.autocrlf=true) đổi sang CRLF sẽ làm hook lỗi
+scripts/git-hooks/* text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,572 @@
+/* Phần riêng của VCCONS HCNS (ngoài khung chuyển từ Cam): logo, màn chờ, đổi mật khẩu lần đầu, dashboard, biểu đồ. */
+
+/* ---------- Logo ---------- */
+.vhr-logo svg {
+  flex: none;
+  border-radius: 9px;
+}
+.vhr-logo-badge svg {
+  border-radius: 7px;
+}
+.vhr-header .vhr-logo-accent {
+  color: #ffd56a;
+}
+
+/* Nút "Khác" ở thanh dưới đáy (button, không phải link) */
+button.vhr-bottom-item {
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Kết quả tìm nhân sự trong ô tìm kiếm */
+.vhr-search-emp {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+  white-space: normal;
+}
+.vhr-search-emp small {
+  color: var(--vhr-muted);
+  font-size: 12px;
+}
+
+/* ---------- Màn chờ ---------- */
+.vhr-loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 18% 16%, rgba(74, 138, 214, 0.16), transparent 38%),
+    radial-gradient(circle at 84% 82%, rgba(242, 169, 0, 0.12), transparent 42%), #f7faff;
+}
+.vhr-loader-inline {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+}
+.vhr-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--vhr-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.vhr-loader-mark {
+  display: inline-grid;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(31, 79, 143, 0.25);
+  animation: vhr-hop 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+/* Vạch chạy dưới logo – giống màn chờ trong index.html để chuyển tiếp liền mạch */
+.vhr-loader-bar {
+  position: relative;
+  width: 120px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #e3eaf4;
+}
+.vhr-loader-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 40%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #4a8ad6, #2f6fc0);
+  animation: vhr-topbar 1.1s ease-in-out infinite;
+}
+@keyframes vhr-hop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-12px) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vhr-loader-mark { animation: none; }
+  .vhr-loader-bar::before { left: 0; width: 100%; animation: none; }
+}
+
+/* ---------- Đổi mật khẩu lần đầu ---------- */
+.vhr-gate {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: radial-gradient(520px 380px at 100% 0%, rgba(242, 169, 0, 0.1), transparent 70%),
+    radial-gradient(480px 360px at 0% 100%, rgba(74, 138, 214, 0.12), transparent 70%), #fff;
+}
+.vhr-gate-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(20, 35, 60, 0.14), 0 2px 8px rgba(20, 35, 60, 0.06);
+}
+.vhr-gate-card h2 {
+  margin: 18px 0 14px;
+  font-size: 22px;
+}
+.vhr-auth-note {
+  margin: 20px 0 0;
+  color: var(--vhr-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.vhr-auth-mobile-brand {
+  display: none;
+  margin-bottom: 22px;
+}
+.vhr-auth-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+.vhr-auth-tags span {
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.vhr-auth-stage svg {
+  border-radius: 26px;
+  box-shadow: 0 12px 28px rgba(31, 79, 143, 0.28);
+}
+@media (max-width: 900px) {
+  .vhr-auth-mobile-brand { display: block; }
+}
+
+/* ---------- Dashboard ---------- */
+.vhr-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.vhr-kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid #edf1f7;
+  border-radius: var(--vhr-radius);
+  background: #fff;
+  box-shadow: var(--vhr-shadow);
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+a.vhr-kpi:hover {
+  border-color: #b9d0f0;
+  box-shadow: 0 10px 26px rgba(31, 79, 143, 0.12);
+  transform: translateY(-1px);
+  color: inherit;
+}
+.vhr-kpi-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--vhr-ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+.vhr-kpi-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--vhr-flesh-soft);
+  color: var(--vhr-flesh-active);
+  font-size: 16px;
+}
+.vhr-kpi.hero .vhr-kpi-icon {
+  background: var(--vhr-grad);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(47, 111, 192, 0.3);
+}
+.vhr-kpi-value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #13203a;
+}
+.vhr-kpi.hero .vhr-kpi-value {
+  font-size: 36px;
+}
+.vhr-kpi-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 20px;
+  color: var(--vhr-muted);
+  font-size: 12.5px;
+}
+.vhr-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+  background: #f1f3f7;
+  color: #5c6b80;
+}
+.vhr-delta.good { background: #e6f6e3; color: #1e7b3c; }
+.vhr-delta.bad { background: #ffe3e3; color: #c92a2a; }
+
+.vhr-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.vhr-span-12 { grid-column: span 12; }
+.vhr-span-8 { grid-column: span 8; }
+.vhr-span-6 { grid-column: span 6; }
+.vhr-span-4 { grid-column: span 4; }
+.vhr-dash-grid > * { min-width: 0; }
+.vhr-dash-grid .ant-card { height: 100%; }
+.vhr-page-body .vhr-dash-grid .ant-card + .ant-card { margin-top: 0; }
+
+/* ---------- Thẻ biểu đồ ---------- */
+.vhr-chart-card .ant-card-head {
+  min-height: 52px;
+}
+.vhr-chart-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.vhr-chart-title small {
+  color: var(--vhr-muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.vhr-chart {
+  position: relative;
+  width: 100%;
+}
+.vhr-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.vhr-chart text {
+  font-family: inherit;
+}
+.vhr-axis-text {
+  fill: var(--vhr-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.vhr-grid-line {
+  stroke: #edf1f7;
+  stroke-width: 1;
+}
+.vhr-baseline {
+  stroke: #d5dce8;
+  stroke-width: 1;
+}
+.vhr-mark {
+  cursor: default;
+  transition: opacity 0.12s, filter 0.12s;
+}
+.vhr-mark:hover,
+.vhr-mark:focus-visible {
+  filter: brightness(1.1);
+  outline: none;
+}
+.vhr-hit {
+  fill: transparent;
+  cursor: default;
+}
+.vhr-hit:focus-visible {
+  outline: none;
+  fill: rgba(47, 111, 192, 0.06);
+}
+
+/* Chú giải */
+.vhr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  color: var(--vhr-ink-soft);
+  font-size: 12.5px;
+}
+.vhr-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.vhr-swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* Bánh / vành khuyên: chart + chú giải kèm số liệu bên cạnh; thẻ hẹp (< 440px) thì xếp chú giải xuống dưới */
+.vhr-chart-card .ant-card-body {
+  container-type: inline-size;
+}
+.vhr-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+@container (max-width: 440px) {
+  .vhr-donut-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .vhr-donut-wrap .vhr-chart {
+    flex-basis: auto !important;
+    width: 156px !important;
+    margin: 0 auto;
+  }
+}
+.vhr-donut-wrap .vhr-chart {
+  flex: 0 0 168px;
+  width: 168px;
+}
+.vhr-donut-center-value {
+  fill: #13203a;
+  font-size: 26px;
+  font-weight: 700;
+}
+.vhr-donut-center-label {
+  fill: var(--vhr-muted);
+  font-size: 11.5px;
+}
+.vhr-donut-list {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vhr-donut-list li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.vhr-donut-list li.on {
+  background: var(--vhr-flesh-soft);
+}
+.vhr-donut-list .name {
+  overflow: hidden;
+  color: var(--vhr-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vhr-donut-list .val {
+  color: #13203a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.vhr-donut-list .pct {
+  min-width: 42px;
+  color: var(--vhr-muted);
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thanh ngang xếp hạng (theo công ty / dự án) */
+.vhr-barlist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vhr-barlist li {
+  display: grid;
+  grid-template-columns: minmax(64px, 30%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.vhr-barlist li:hover,
+.vhr-barlist li:focus-within {
+  background: #f7faff;
+}
+.vhr-barlist a {
+  color: inherit;
+}
+.vhr-barlist .name {
+  overflow: hidden;
+  color: var(--vhr-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vhr-barlist .track {
+  height: 10px;
+  border-radius: 999px;
+  background: #eef2f8;
+  overflow: hidden;
+}
+.vhr-barlist .fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #2a78d6;
+}
+.vhr-barlist li.other .fill {
+  background: #a6b0c0;
+}
+.vhr-barlist .val {
+  min-width: 36px;
+  color: #13203a;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bảng thay thế biểu đồ (xem dạng bảng) */
+.vhr-chart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.vhr-chart-table th,
+.vhr-chart-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #edf1f7;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.vhr-chart-table th {
+  background: var(--vhr-flesh-tint);
+  font-weight: 600;
+}
+.vhr-chart-table td.num,
+.vhr-chart-table th.num {
+  text-align: right;
+}
+
+/* Chú thích nổi khi rê chuột / focus vào biểu đồ */
+.vhr-tip {
+  position: fixed;
+  z-index: 1100;
+  min-width: 140px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--vhr-ink);
+  font-size: 12.5px;
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1), 0 3px 6px -4px rgba(0, 0, 0, 0.14), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+.vhr-tip-title {
+  margin-bottom: 4px;
+  color: var(--vhr-muted);
+  font-size: 11.5px;
+}
+.vhr-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vhr-tip-row b {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.vhr-tip-key {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+/* Danh sách cảnh báo */
+.vhr-warn-list {
+  display: flex;
+  flex-direction: column;
+}
+.vhr-warn-list a,
+.vhr-warn-list > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 6px;
+  border-bottom: 1px dashed #e4eaf3;
+  border-radius: 6px;
+  color: var(--vhr-ink);
+}
+.vhr-warn-list a:hover {
+  background: #f7faff;
+}
+.vhr-warn-list > :last-child {
+  border-bottom: none;
+}
+.vhr-warn-list .name {
+  flex: 1;
+  min-width: 0;
+}
+.vhr-warn-list .val {
+  min-width: 28px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Đáp ứng màn hình ---------- */
+@media (max-width: 1199px) {
+  .vhr-span-8, .vhr-span-4 { grid-column: span 12; }
+  .vhr-span-6 { grid-column: span 6; }
+  .vhr-kpi.hero .vhr-kpi-value { font-size: 32px; }
+}
+@media (max-width: 991px) {
+  .vhr-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vhr-span-6 { grid-column: span 12; }
+}
+@media (max-width: 575px) {
+  .vhr-kpis { gap: 10px; }
+  .vhr-kpi { padding: 12px 14px; }
+  .vhr-kpi-value { font-size: 24px; }
+  .vhr-kpi.hero .vhr-kpi-value { font-size: 28px; }
+  .vhr-kpi-foot { font-size: 11.5px; }
+  .vhr-dash-grid { gap: 12px; }
+  .vhr-donut-wrap { flex-direction: column; align-items: stretch; gap: 12px; }
+  .vhr-donut-wrap .vhr-chart { flex-basis: auto; width: 168px; margin: 0 auto; }
+}
+
+/* Card danh sách trên Tổng quan: card cao bằng hàng lưới, chân card ("Xem tất cả") luôn nằm dưới đáy */
+.vhr-dash-grid .vhr-dash-list {
+  display: flex;
+  flex-direction: column;
+}
+.vhr-dash-grid .vhr-dash-list > .ant-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.vhr-page-body .vhr-dash-grid .vhr-dash-list .ant-card-body > .vhr-card-foot {
+  margin-top: auto;
+}

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vccons-hcns",
+      "runtimeExecutable": "tools\\node\\node.exe",
+      "runtimeArgs": ["server/index.js"],
+      "port": 3200
+    }
+  ]
+}

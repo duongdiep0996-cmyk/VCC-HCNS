@@ -1,0 +1,124 @@
+/* Quản trị hệ thống (pages/admin): lưới quyền, ô mã, ghi chú. Tiền tố vhr-adm- để không đụng CSS dùng chung. */
+
+/* Lưới quyền: số cột tự co theo khung (thẻ vai trò, ngăn kéo tài khoản), điện thoại còn một cột, không tràn ngang */
+.vhr-adm-perm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 2px 16px;
+  min-width: 0;
+}
+.vhr-adm-perm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.vhr-adm-perm:hover {
+  background: var(--vhr-flesh-soft);
+}
+.vhr-adm-perm.disabled {
+  cursor: default;
+}
+.vhr-adm-perm.disabled:hover {
+  background: transparent;
+}
+.vhr-adm-perm .ant-checkbox-wrapper {
+  margin-top: 1px;
+}
+.vhr-adm-perm-text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+.vhr-adm-perm-label {
+  color: var(--vhr-ink);
+  overflow-wrap: anywhere;
+}
+.vhr-adm-perm-code {
+  color: var(--vhr-muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+.vhr-adm-perm-role {
+  color: var(--vhr-leaf);
+  font-size: 11.5px;
+}
+
+/* Quyền riêng trong ngăn kéo tài khoản: chọn [— | Cấp thêm | Thu hồi], tô màu theo lựa chọn */
+.vhr-adm-perm.ov {
+  align-items: center;
+  border: 1px solid transparent;
+  cursor: default;
+}
+.vhr-adm-perm.ov .ant-select {
+  flex: none;
+  width: 112px;
+}
+.vhr-adm-perm.ov.allow {
+  border-color: #c3e6c9;
+  background: #f3fbf4;
+}
+.vhr-adm-perm.ov.deny {
+  border-color: #f5c2c2;
+  background: #fff5f5;
+}
+
+.vhr-adm-mono,
+.vhr-adm-mono textarea {
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 12.5px;
+}
+.vhr-adm-note {
+  margin: 0 0 12px;
+  color: var(--vhr-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.vhr-adm-note:last-child {
+  margin-bottom: 0;
+}
+.vhr-adm-tags {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+}
+.vhr-adm-tags .ant-tag {
+  margin: 0;
+}
+.vhr-adm-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.vhr-adm-drawer-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.vhr-adm-detail {
+  margin: 0;
+  max-height: 50vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 12.5px;
+}
+
+.vhr-adm-role-count {
+  margin-left: 8px;
+  color: var(--vhr-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+

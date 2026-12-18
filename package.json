@@ -1,0 +1,27 @@
+{
+  "name": "vccons-hcns",
+  "version": "1.0.0",
+  "description": "Phần mềm Hành chính – Nhân sự nội bộ VCCONS: chi phí hành chính (tạm ứng, hoàn ứng, đối chiếu, quỹ, phân bổ phòng ban, báo cáo)",
+  "main": "server/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
+    "reset-admin": "node scripts/reset-admin.js",
+    "check:commit": "node scripts/check-commit.js",
+    "hooks:install": "git config core.hooksPath scripts/git-hooks"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "multer": "^2.5.0"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+tools/
+data/
+data-*/
+*.xlsx
+.env
+*.log
+
+# Bộ nhớ đệm của TypeScript khi build giao diện
+*.tsbuildinfo

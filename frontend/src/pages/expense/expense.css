@@ -1,0 +1,55 @@
+/* Bố cục riêng phân hệ CHI PHÍ HÀNH CHÍNH (thành phần chung ở styles/shell.css). */
+
+.exp-money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exp-neg { color: #c92a2a; }
+.exp-pos { color: #1e7b3c; }
+.exp-warn { color: #b45309; }
+.exp-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.exp-total-row td { background: #f5f8fd; font-weight: 600; }
+.exp-cancelled td { color: #8590a3; text-decoration: line-through; }
+.exp-cancelled td .vhr-status, .exp-cancelled td .exp-neg { text-decoration: none; }
+.exp-issues { margin: 4px 0 0; padding-left: 18px; }
+
+/* Dòng nhập nhiều cột (phiếu tạm ứng / hoàn ứng, phân bổ) */
+.exp-lines { display: flex; flex-direction: column; gap: 12px; }
+.exp-line { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.exp-line > .ant-form-item { margin-bottom: 0; }
+.exp-line-no { flex: 0 0 28px; height: 28px; margin-top: 32px; border-radius: 50%; background: #dde9f8; color: #1f4f8f; font-weight: 600; display: grid; place-items: center; }
+.exp-line-del { margin-top: 30px; }
+.exp-w-cat { flex: 1 1 240px; min-width: 200px; }
+.exp-w-money { flex: 0 1 180px; min-width: 150px; }
+.exp-w-date { flex: 0 1 170px; min-width: 150px; }
+.exp-w-pct { flex: 0 1 140px; min-width: 110px; }
+.exp-w-grow { flex: 2 1 240px; min-width: 200px; }
+.exp-sline { border: 1px solid #e3e9f2; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.exp-line-sub { padding-left: 40px; }
+.exp-alloc { margin-left: 40px; padding: 10px 12px; background: #f7f9fd; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+.exp-alloc .exp-line-del { margin-top: 0; }
+.exp-alloc .exp-line > .ant-form-item { margin-bottom: 0; }
+
+/* Ô chỉ tiêu */
+.exp-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.exp-kpi { background: #fff; border: 1px solid #e3e9f2; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.exp-kpi-label { color: #4f5d73; font-size: 13px; }
+.exp-kpi-value { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: #172234; }
+.exp-kpi.neg .exp-kpi-value { color: #c92a2a; }
+
+/* Bộ lọc báo cáo / quỹ */
+.exp-range { flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+.exp-filters .ant-radio-group { white-space: nowrap; }
+
+.exp-files { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.exp-files li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.exp-upload-link { color: #2f6fc0; cursor: pointer; white-space: nowrap; }
+
+.exp-report-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.exp-report-icon { color: #2f6fc0; font-size: 18px; margin-right: 6px; }
+
+@media (max-width: 767px) {
+  .exp-line-no, .exp-line-del { margin-top: 0; }
+  .exp-line-sub, .exp-alloc { padding-left: 0; margin-left: 0; }
+  .exp-w-cat, .exp-w-money, .exp-w-date, .exp-w-grow, .exp-w-pct { flex: 1 1 100%; min-width: 0; }
+  .exp-range > * { flex: 1 1 100%; width: 100% !important; }
+  .exp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exp-kpi-value { font-size: 16px; }
+}

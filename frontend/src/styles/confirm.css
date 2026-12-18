@@ -1,0 +1,142 @@
+/* Chuyển từ Cam (ninja-service/frontend/src/styles/confirm.css): đổi tiền tố cam- -> vhr-, bảng màu cam -> xanh VCCONS. */
+
+div.ant-modal-root .ant-modal-mask {
+  background: rgba(20, 35, 60, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+/* Giữa màn hình: margin auto trong khung flex, hộp cao hơn màn hình thì vẫn cuộn được, không bị cắt mép trên */
+div.ant-modal-wrap:has(.ant-modal-confirm) {
+  display: flex;
+  padding: 16px;
+}
+div.ant-modal.ant-modal-confirm {
+  top: 0;
+  max-width: 100%;
+  margin: auto;
+  padding-bottom: 0;
+}
+
+div.ant-modal.ant-modal-confirm .ant-modal-container {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(20, 35, 60, 0.22), 0 2px 8px rgba(20, 35, 60, 0.08);
+}
+/* Mép trên: dải màu cam */
+div.ant-modal.ant-modal-confirm .ant-modal-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: var(--vhr-grad);
+  pointer-events: none;
+}
+div.ant-modal.ant-modal-confirm .ant-modal-body {
+  padding: 26px 24px 0;
+}
+
+div.ant-modal-confirm .ant-modal-confirm-body {
+  align-items: flex-start;
+}
+div.ant-modal-confirm .ant-modal-confirm-body > .anticon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 14px 0 0;
+  border-radius: 14px;
+  background: #fff6dc;
+  color: #f2a900;
+  font-size: 22px;
+}
+div.ant-modal-confirm-info .ant-modal-confirm-body > .anticon {
+  background: #eaf2ff;
+  color: #3b82f6;
+}
+div.ant-modal-confirm-success .ant-modal-confirm-body > .anticon {
+  background: var(--vhr-leaf-soft);
+  color: var(--vhr-leaf);
+}
+div.ant-modal-confirm-error .ant-modal-confirm-body > .anticon,
+div.ant-modal-confirm:has(.ant-modal-confirm-btns .ant-btn-dangerous) .ant-modal-confirm-body > .anticon {
+  background: #fdecec;
+  color: #e03131;
+}
+
+/* Dòng tiêu đề (24px) nằm ngang tâm ô icon (44px) */
+div.ant-modal-confirm .ant-modal-confirm-paragraph {
+  min-width: 0;
+  max-width: calc(100% - 58px);
+  padding-top: 10px;
+  row-gap: 6px;
+}
+div.ant-modal-confirm .ant-modal-confirm-body-no-icon .ant-modal-confirm-paragraph {
+  max-width: 100%;
+  padding-top: 0;
+}
+div.ant-modal-confirm .ant-modal-confirm-title {
+  color: var(--vhr-ink);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+div.ant-modal-confirm .ant-modal-confirm-content {
+  color: var(--vhr-ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Hàng nút gọn: đệm 10px, nút 32px (thấp hơn controlHeight 36 của theme) để đáy hộp không nặng hơn phần nội dung */
+div.ant-modal-confirm .ant-modal-confirm-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 20px -24px 0;
+  padding: 10px 24px;
+  border-top: 1px solid var(--vhr-line);
+  background: #f9fbfe;
+}
+div.ant-modal-confirm .ant-modal-confirm-btns .ant-btn {
+  min-width: 84px;
+  height: 32px;
+  margin: 0;
+  padding-inline: 16px;
+  border-radius: 8px;
+}
+
+/* Điện thoại: hộp gần hết bề ngang, hai nút chia đều hàng */
+@media (max-width: 575px) {
+  div.ant-modal-wrap:has(.ant-modal-confirm) {
+    padding: 12px;
+  }
+  div.ant-modal.ant-modal-confirm .ant-modal-body {
+    padding: 22px 18px 0;
+  }
+  div.ant-modal-confirm .ant-modal-confirm-body > .anticon {
+    width: 40px;
+    height: 40px;
+    margin-right: 12px;
+    border-radius: 12px;
+    font-size: 20px;
+  }
+  div.ant-modal-confirm .ant-modal-confirm-paragraph {
+    max-width: calc(100% - 52px);
+    padding-top: 8px;
+  }
+  div.ant-modal-confirm .ant-modal-confirm-btns {
+    margin-inline: -18px;
+    padding: 10px 18px;
+  }
+  /* Điện thoại giữ nút 36px cho dễ bấm */
+  div.ant-modal-confirm .ant-modal-confirm-btns .ant-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 36px;
+  }
+}

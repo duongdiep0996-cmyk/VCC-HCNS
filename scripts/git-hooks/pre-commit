@@ -1,0 +1,7 @@
+#!/bin/sh
+# Kiểm tra file sắp commit (bí mật, dữ liệu thật, thiếu bản build giao diện...). Quy tắc: CLAUDE.md "Commit và push".
+# Cài: npm run hooks:install   |   Bỏ qua: KHÔNG dùng --no-verify, hãy sửa vấn đề được báo.
+ROOT="$(git rev-parse --show-toplevel)"
+NODE="$ROOT/tools/node/node.exe"
+[ -x "$NODE" ] || NODE=node
+exec "$NODE" "$ROOT/scripts/check-commit.js"

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Chạy toàn bộ kiểm thử trước khi push (CSDL tạm, ~3 giây). Chưa đạt thì không push.
+# Quy tắc: CLAUDE.md mục "Commit và push". KHÔNG dùng --no-verify để bỏ qua.
+ROOT="$(git rev-parse --show-toplevel)"
+NODE="$ROOT/tools/node/node.exe"
+[ -x "$NODE" ] || NODE=node
+cd "$ROOT" || exit 1
+LOG="$ROOT/prepush-test.log"   # *.log đã nằm trong .gitignore
+echo "[pre-push] Đang chạy kiểm thử..."
+if "$NODE" --test test/ > "$LOG" 2>&1; then
+  rm -f "$LOG"
+  echo "[pre-push] Kiểm thử đạt."
+  exit 0
+fi
+grep -E "^ℹ (tests|pass|fail)|✖" "$LOG" | head -20
+echo "[pre-push] CHẶN PUSH: kiểm thử chưa đạt (chi tiết: prepush-test.log)."
+exit 1

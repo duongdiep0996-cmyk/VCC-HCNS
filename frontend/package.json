@@ -1,0 +1,31 @@
+{
+  "name": "vccons-hcns-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Giao diện React + antd của VCCONS HCNS. Bản build ở dist/ được commit, Express phục vụ tại /.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "typecheck": "tsc -p tsconfig.json",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@fontsource/be-vietnam-pro": "^5.3.0",
+    "@tanstack/react-query": "^5.106.1",
+    "antd": "^6.7.0",
+    "dayjs": "^1.11.23",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6"
+  }
+}
