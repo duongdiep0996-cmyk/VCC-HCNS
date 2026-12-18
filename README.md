@@ -17,10 +17,12 @@ Giai đoạn sau (dùng chung danh mục phòng ban, nhân sự văn phòng): h�
 
 ## Chạy nhanh trên máy Windows
 
-1. Nhấp đúp `start.bat` (cần Node.js ≥ 22.13: đặt sẵn ở `tools\node` hoặc cài từ https://nodejs.org).
+1. Nhấp đúp `start.bat` (cần Node.js ≥ 22.13: đặt sẵn ở `tools\node` hoặc cài từ https://nodejs.org). Phần mềm **chạy nền**
+   (không có cửa sổ phải giữ), máy chủ dừng vì lỗi thì tự chạy lại; nhật ký ở `logs\may-chu.log`.
 2. Trình duyệt mở `http://localhost:3200` → đăng nhập `admin` / `Admin@123` → đổi mật khẩu.
 3. Khai báo danh mục (Danh mục → Mã chi phí, Phòng ban, Nhân sự văn phòng, Danh sách quỹ, Kỳ quản lý) rồi lập phiếu tạm ứng.
 
+Dừng phần mềm: `dung-phan-mem.bat`. Tự chạy khi đăng nhập Windows: `tu-chay-khi-bat-may.bat` (gỡ: `bo-tu-chay-khi-bat-may.bat`).
 Cổng mặc định 3200 để chạy chung một máy với VCCONS HR (cổng 3000).
 
 ## Tài liệu
@@ -35,7 +37,7 @@ Cổng mặc định 3200 để chạy chung một máy với VCCONS HR (cổng 
 
 ```
 vccons-hcns/
-├─ start.bat                 Khởi động nhanh trên Windows
+├─ start.bat                 Khởi động (chạy nền, tự chạy lại); dung-phan-mem.bat, tu-chay-khi-bat-may.bat
 ├─ .env.example              Mẫu cấu hình (sao chép thành .env)
 ├─ server/                   Máy chủ (Node.js + SQLite)
 │  ├─ index.js               Khởi động, bảo mật HTTP, định tuyến
@@ -45,8 +47,9 @@ vccons-hcns/
 │  ├─ lib/                   auth, security, backup, dates, excel; expense/ (nghiệp vụ chi phí)
 │  └─ routes/                API: auth, catalogs (công ty, meta), admin, expense
 ├─ frontend/                 Giao diện (React + antd + TypeScript, Vite); dist/ là bản build được commit
-├─ scripts/                  Sao lưu, khôi phục, đặt lại mật khẩu admin, kiểm tra trước commit + git hooks
+├─ scripts/                  Sao lưu, khôi phục, đặt lại mật khẩu admin, windows/ (chạy nền), kiểm tra commit + hooks
 ├─ test/                     Kiểm thử tự động (npm test)
 ├─ docs/                     Tài liệu
+├─ logs/                     (tự tạo) nhật ký máy chủ – không commit
 └─ data/                     (tự tạo) CSDL, chứng từ đã mã hoá, sao lưu, khoá mã hoá – không commit
 ```

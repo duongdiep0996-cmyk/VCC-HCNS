@@ -62,13 +62,34 @@ function createApp() {
   return app;
 }
 
+// Chạy như một chương trình: ghi giờ vào mọi dòng nhật ký (start.bat chuyển nhật ký vào data/logs/may-chu.log), ghi lại
+// lý do máy chủ dừng (đóng cửa sổ, tắt máy, lỗi) để biết vì sao phần mềm "tự tắt".
+function setupProcessLog() {
+  const stamp = () => new Date().toLocaleString('vi-VN', { hour12: false });
+  for (const k of ['log', 'warn', 'error']) {
+    const orig = console[k].bind(console);
+    console[k] = (...args) => orig(`[${stamp()}]`, ...args);
+  }
+  process.on('unhandledRejection', e => console.error('[LỖI CHƯA XỬ LÝ – vẫn chạy tiếp]', e));
+  process.on('uncaughtException', e => {
+    console.error('[LỖI NGHIÊM TRỌNG – máy chủ dừng, start.bat sẽ tự chạy lại]', e);
+    process.exit(1);
+  });
+  // SIGHUP: cửa sổ dòng lệnh bị đóng; SIGINT: Ctrl+C; SIGTERM / SIGBREAK: bị tắt từ bên ngoài (tắt máy, Task Manager)
+  for (const sig of ['SIGHUP', 'SIGINT', 'SIGTERM', 'SIGBREAK']) {
+    process.on(sig, () => { console.log(`[DỪNG] Máy chủ dừng do tín hiệu ${sig}.`); process.exit(0); });
+  }
+}
+
 if (require.main === module) {
+  setupProcessLog();
   const app = createApp();
   backup.scheduleDaily();
   app.listen(config.PORT, config.HOST, err => {
     if (err) {
       console.error(err.code === 'EADDRINUSE' ? `[LỖI] Cổng ${config.PORT} đang được dùng – phần mềm có thể đã chạy sẵn. Mở http://localhost:${config.PORT} hoặc đổi PORT trong file .env.` : '[LỖI] ' + err.message);
-      process.exit(1);
+      // Mã 2: lỗi cấu hình / cổng bận – vòng chạy lại trong start.bat dừng hẳn thay vì thử lại mãi
+      process.exit(2);
     }
     console.log('================================================');
     console.log(' PHẦN MỀM HÀNH CHÍNH – NHÂN SỰ NỘI BỘ VCCONS');

@@ -8,3 +8,7 @@ data-*/
 
 # Bộ nhớ đệm của TypeScript khi build giao diện
 *.tsbuildinfo
+
+# Nhật ký máy chủ (start.bat) và cờ dừng của dung-phan-mem.bat
+logs/
+.dung-may-chu

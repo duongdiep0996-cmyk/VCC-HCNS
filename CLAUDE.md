@@ -15,7 +15,7 @@ hành chính: dữ liệu, quy tắc nghiệp vụ, quyền, API, hướng dẫn
   **Bản build `frontend/dist/` được commit**; Express phục vụ nó tại `/`.
 
 ```powershell
-node server\index.js                         # chạy máy chủ :3200 (hoặc start.bat)
+node server\index.js                         # chạy máy chủ :3200 (start.bat: chạy nền + tự chạy lại, logs\may-chu.log)
 npm test                                     # toàn bộ kiểm thử (node --test test/), CSDL tạm, ~3 giây
 cd frontend; npm run dev                     # :5180, proxy /api sang :3200
 cd frontend; npm run typecheck               # tsc
@@ -54,7 +54,9 @@ frontend/src/
   pages/          CatalogsPage (công ty), AdminPage + admin/, AccountPage, LoginPage; expense/ (mọi màn hình chi phí)
   styles/         shell.css (khung + danh sách + quy tắc điện thoại), app.css, confirm.css, global.css
   utils/format.ts fmtDate, fmtMonth, fmtMoney, TONES
-scripts/          backup, restore, reset-admin; check-commit.js + git-hooks/ (pre-commit, pre-push)
+scripts/          backup, restore, reset-admin; windows/ (chay-an.vbs + vong-may-chu.bat: chạy ẩn, tự chạy lại);
+                  check-commit.js + git-hooks/ (pre-commit, pre-push)
+start.bat, dung-phan-mem.bat, tu-chay-khi-bat-may.bat, bo-tu-chay-khi-bat-may.bat   (Windows, ở thư mục gốc)
 test/             expense (10 tình huống chi phí + kiểm soát + phân quyền), pagination, ui-serving, proxy, check-commit
 ```
 
